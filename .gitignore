@@ -1,3 +1,8 @@
+/src/minishell
+*.o
+~$*.docx
+*:Zone.Identifier
+
 # Prerequisites
 *.d
 
