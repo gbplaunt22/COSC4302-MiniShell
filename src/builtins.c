@@ -5,7 +5,8 @@ int handle_builtin(char *args[]) {
     /* TODO: implement cd and help; return 1 if handled. */
   if (strcmp(args[0], "cd") == 0) {
     if (args[1] == NULL) {
-        fprintf(stderr, "cd: missing folder name\n");
+        char *home = getenv("HOME");
+        if (home == NULL || chdir(home) != 0) perror("cd");
     } else if (chdir(args[1]) != 0) {
         perror("cd");
     }
