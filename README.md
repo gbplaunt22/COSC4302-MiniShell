@@ -24,7 +24,7 @@ cd COSC4302-MiniShell
 ### Compile MiniShell
 From the root directory of the repo:
 ```bash
-make -c src
+make -C src
 ```
 
 ### Run MiniShell
