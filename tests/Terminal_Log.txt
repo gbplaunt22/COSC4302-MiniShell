@@ -1,0 +1,52 @@
+===== Bilal: built-ins and background execution (required tests) =====
+minishell> pwd
+/Users/apple/workspace/bilal/shell
+minishell> cd
+minishell> pwd
+/Users/apple
+minishell> cd /tmp
+minishell> pwd
+/private/tmp
+minishell> cd /no/such/dir
+cd: No such file or directory
+minishell> pwd
+/private/tmp
+minishell> help
+MiniShell built-in commands:
+  cd [folder]   change folder (no folder = go home)
+  help          show this message
+  exit          quit the shell
+Operators:
+  cmd &          run in background
+  cmd > file     write output to file
+  cmd >> file    add output to end of file
+  cmd < file     read input from file
+  cmd1 | cmd2    send output of cmd1 into cmd2
+minishell> sleep 10 &
+[86641]
+minishell> 
+[86641] done
+minishell> ps
+  PID TTY           TIME CMD
+74615 ttys000    0:01.25 -zsh
+86608 ttys001    0:00.01 src/minishell
+minishell> exit
+
+===== Bilal: additional error-handling tests =====
+minishell> cd /etc/hosts
+cd: Not a directory
+minishell> pwd
+/tmp
+minishell> &
+minishell> sleep 2 &
+[86585]
+minishell> sleep 3 &
+[86587]
+minishell> 
+[86587] done
+[86585] done
+minishell> ps
+  PID TTY           TIME CMD
+74615 ttys000    0:01.25 -zsh
+86576 ttys001    0:00.00 /Users/apple/workspace/bilal/shell/src/minishell
+minishell> exit
