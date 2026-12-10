@@ -14,6 +14,10 @@ void execute_command(char *args[], int background) {
             perror("execvp");
             _exit(127);
         default:
+            if (background) {
+            printf("[%d]\n", pid);
+            return;
+            }
             if (waitpid(pid, NULL, 0) == -1) {
                 perror("waitpid");
             }
