@@ -84,8 +84,4 @@ void execute_pipe(char *args[]) {
     wait_for_child(pid1);
     wait_for_child(pid2);
 }
-    /* TODO: split arguments; pipe; fork two children;
-       connect stdout and stdin; close unused descriptors;
-       execvp both commands; parent waits for both. */
-
 }
