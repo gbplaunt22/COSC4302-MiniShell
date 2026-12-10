@@ -1,9 +1,10 @@
 #include "minishell.h"
+#include <signal.h>
 
 static void close_pipe(int fd[]) {
     if (close(fd[0]) == -1)
         perror("close");
-    if (close(fd[1]) == -1
+    if (close(fd[1]) == -1)
         perror("close");
 }
 
@@ -38,8 +39,8 @@ void execute_pipe(char *args[]) {
 
     pid_t pid1 = fork();
 
-    if (pid1 == -1 {
-        perrer("fork");
+    if (pid1 == -1) {
+        perror("fork");
         close_pipe(fd);
         return;
     }
@@ -62,10 +63,10 @@ void execute_pipe(char *args[]) {
         perror("fork");
         close_pipe(fd);
 
-        if (killl(pid1, SIGKILL) == -1)
+        if (kill(pid1, SIGKILL) == -1)
             perror("kill");
 
-        wiat_for_child(pid1);
+        wait_for_child(pid1);
         return;
     }
     if (pid2 == 0) {
@@ -76,7 +77,7 @@ void execute_pipe(char *args[]) {
 
         close_pipe(fd);
         execvp(right[0], right);
-        perror(right[0];
+        perror(right[0]);
         _exit(127);
     }
 
@@ -84,4 +85,4 @@ void execute_pipe(char *args[]) {
     wait_for_child(pid1);
     wait_for_child(pid2);
 }
-}
+
