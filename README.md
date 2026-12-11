@@ -1,3 +1,30 @@
+## Team Members and Responsibilities
+
+| Member | Responsibilities |
+|--------|------------------|
+| Gavin Plaunty | Project architecture, repository setup, external command execution, debugging, final integration testing, and report integration |
+| Christopher Darden | File redirection, syntax validation, and error handling |
+| Bilal Maqsood | Built-in commands, background execution, process reaping, and documentation |
+| Cody Skaturd | Pipe implementation, interprocess communication, and documentation |
+
+## Project Repository
+
+https://github.com/gbplaunt22/COSC4302-MiniShell
+
+## Documentation
+
+- Technical report, architecture documentation, and user manual: `docs/Technical_Report.pdf`
+- Meeting records: `docs/Meeting_Log.md`
+- Final integration test results: `tests/Final_Test_Results.md`
+- Required test logs: `tests/Final_Terminal_Log.txt`
+- Additional test logs: `tests/Additional_Test_Log.txt`
+
+## Testing Results
+
+- Required tests: 17/17 passed
+- Additional error-handling tests: 3/3 passed
+- Pipe stress test: 1/1 passed
+- Overall: 21/21 passed (100%)
 # COSC4302-MiniShell
 COSC 4302 Operating Systems group project implementing a simplified Linux shell using C and POSIX APIs.
 
