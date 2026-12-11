@@ -1,0 +1,61 @@
+Script started on 2026-12-10 17:40:04-06:00 [COMMAND="./src/minishell" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="38"]
+minishell> pwd
+/home/gavin/projects/COSC4302-MiniShell
+minishell> cd
+minishell> pwd
+/home/gavin
+minishell> cd /tmp
+minishell> pwd
+/tmp
+minishell> cd /no/such/dir
+cd: No such file or directory
+minishell> pwd
+/tmp
+minishell> echo Hello World
+Hello World
+minishell> help
+MiniShell built-in commands:
+  cd [folder]   change folder (no folder = go home)
+  help          show this message
+  exit          quit the shell
+Operators:
+  cmd &          run in background
+  cmd > file     write output to file
+  cmd >> file    add output to end of file
+  cmd < file     read input from file
+  cmd1 | cmd2    send output of cmd1 into cmd2
+minishell> invalidcommand
+execvp: Permission denied
+minishell> sleep 10 &
+[13519]
+minishell>
+[13519] done
+minishell> ps
+    PID TTY          TIME CMD
+  13512 pts/2    00:00:00 minishell
+  13520 pts/2    00:00:00 ps
+minishell> echo Hello > test.txt
+minishell> cat < test.txt
+Hello
+minishell> echo World >> test.txt
+minishell> cat test.txt \| wc -w
+error: unexpected argument '-w' found
+
+  tip: to pass '-w' as a value, use '-- -w'
+
+Usage: cat [OPTION]... [FILE]...
+
+For more information, try '--help'.
+minishell> cat test.txt | wc -w
+2
+minishell> cat < missing.txt
+missing.txt: No such file or directory
+minishell> echo Hello >
+minishell: missing redirection filename
+minishell> ls |
+minishell: missing command after pipe
+minishell> ls | grep c | wc -l
+minishell: multiple pipes are not supported
+minishell> exit
+
+Script done on 2026-12-10 17:44:18-06:00 [COMMAND_EXIT_CODE="0"]
